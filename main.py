@@ -1,16 +1,24 @@
+"""Write the umbrella excuse entry to /output/entry.txt."""
+
 import os
 
 ENTRY = 'I did not vanish; I accepted a promotion to indoor plant support at the cafe, where nobody opens me indoors, points me at strangers, or forgets me in a taxi.'
 
 
+def output_dir():
+    """Prefer the grader's /output, fall back to a local output/ folder."""
+    for candidate in ("/output", "output"):
+        try:
+            os.makedirs(candidate, exist_ok=True)
+            return candidate
+        except OSError:
+            continue
+    raise OSError("no writable output directory")
+
+
 def main():
-    out = "/output"
-    try:
-        os.makedirs(out, exist_ok=True)
-    except OSError:
-        out = "output"
-        os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(output_dir(), "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
 
